@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sujata Jha is a software engineer in Bengaluru building web applications with Java, React and SQL. Explore her skills, connect on LinkedIn or save her contact details.">
+  <meta name="color-scheme" content="light dark">
+  <title>Sujata Jha | Software Engineer in Bengaluru</title>
+  <link rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2232%22%20fill%3D%22%23205d50%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2246%22%20text-anchor%3D%22middle%22%20font-family%3D%22Georgia%2Cserif%22%20font-size%3D%2242%22%20font-weight%3D%22bold%22%20fill%3D%22white%22%3ESJ%3C/text%3E%3C/svg%3E">
+  <script>
+    // Synchronous and before CSS: restore the preference before the first paint.
+    (() => {
+      let theme = 'system';
+      try {
+        const saved = localStorage.getItem('sujata-profile-theme');
+        if (['system', 'light', 'dark'].includes(saved)) theme = saved;
+      } catch {
+        // The system theme still works when browser storage is unavailable.
+      }
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #f2f5f4;
+      --surface: #ffffff;
+      --panel: #f7faf9;
+      --text: #202d2b;
+      --muted: #5e6d69;
+      --line: #dce5e1;
+      --accent: #216854;
+      --accent-soft: #e4f0e9;
+      --accent-hover: #d5e8dd;
+      --ring: #c7dfd2;
+      --shadow: 0 20px 65px -28px #163c2d29, 0 2px 6px #163c2d04;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-synthesis: none;
+      -webkit-text-size-adjust: 100%;
+      background: var(--page);
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --page: #111a18;
+      --surface: #1b2623;
+      --panel: #18231f;
+      --text: #e9f0ec;
+      --muted: #acbbb4;
+      --line: #34443d;
+      --accent: #a5d8ba;
+      --accent-soft: #293f33;
+      --accent-hover: #344f40;
+      --ring: #41614e;
+      --shadow: 0 20px 65px -28px #00000066, 0 2px 6px #00000012;
+    }
+
+    /* CSS follows live OS changes in System mode, even without JavaScript. */
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --page: #111a18;
+        --surface: #1b2623;
+        --panel: #18231f;
+        --text: #e9f0ec;
+        --muted: #acbbb4;
+        --line: #34443d;
+        --accent: #a5d8ba;
+        --accent-soft: #293f33;
+        --accent-hover: #344f40;
+        --ring: #41614e;
+        --shadow: 0 20px 65px -28px #00000066, 0 2px 6px #00000012;
+      }
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-width: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      grid-template-columns: minmax(0, 1fr);
+      container: page / inline-size;
+      overflow-wrap: anywhere;
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: inherit; }
+    svg { display: block; flex: none; }
+    button, input { font: inherit; }
+    [hidden] { display: none !important; }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+      border: 0;
+    }
+    a:focus-visible, button:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 5px;
+      border-radius: 6px;
+    }
+    .site-header {
+      width: min(100%, 76rem);
+      margin-inline: auto;
+      padding: 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .wordmark {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+    }
+    .wordmark-symbol {
+      font-size: 1.75rem;
+      font-weight: 750;
+      letter-spacing: -.1em;
+      line-height: 1;
+      color: var(--accent);
+    }
+    .theme-picker {
+      display: flex;
+      min-width: 0;
+      margin: 0;
+      padding: .25rem;
+      border: 1px solid var(--line);
+      border-radius: 100px;
+      background: var(--surface);
+    }
+    .theme-choice { position: relative; cursor: pointer; }
+    .theme-choice input {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      opacity: 0;
+      cursor: pointer;
+    }
+    .theme-option {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: .375rem;
+      min-height: 44px;
+      padding: .5rem .75rem;
+      border: 1px solid transparent;
+      border-radius: 100px;
+      color: var(--muted);
+      font-size: .875rem;
+      font-weight: 550;
+    }
+    .theme-choice input:checked + .theme-option {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+    .theme-choice input:focus-visible + .theme-option {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+    }
+    main {
+      width: 100%;
+      display: grid;
+      place-items: center;
+      grid-template-columns: minmax(0, 1fr);
+      padding: 2rem 1.25rem 3rem;
+    }
+    #checks {
+      margin-bottom: 2rem;
+      padding: clamp(1rem, 4vw, 2rem);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 1.5rem;
+      overflow-wrap: anywhere;
+      font-size: .9rem;
+    }
+    #checks h2, #checks ul { margin: 0; padding: 0; }
+    #checks p { margin: .25rem 0 1rem; color: var(--muted); }
+    #checks li { display: flex; padding: .4rem 0; border-top: 1px solid var(--line); }
+    #checks strong { flex: 0 0 3rem; color: var(--accent); text-transform: uppercase; }
+    #checks [data-result="Fail"] strong { color: light-dark(#b32626, #ff9999); }
+    #checks a { display: inline-block; margin-top: 1rem; }
+    .profile-wrap { width: min(100%, 53rem); }
+    .profile-card {
+      border: 1px solid var(--line);
+      border-radius: 1.5rem;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+    .identity {
+      position: relative;
+      padding: 2.25rem 1rem 6rem;
+      text-align: center;
+      overflow: hidden;
+      background: linear-gradient(var(--panel), var(--accent-soft));
+      border-bottom: 1px solid var(--line);
+      border-radius: 1.5rem 1.5rem 0 0;
+    }
+    .hills {
+      position: absolute;
+      inset: auto 0 0;
+      width: 100%;
+      height: 6rem;
+      color: var(--accent);
+    }
+    .avatar {
+      display: grid;
+      place-items: center;
+      width: min(7rem, 85%);
+      aspect-ratio: 1;
+      margin: 0 auto 1.75rem;
+      border: 1px solid var(--ring);
+      border-radius: 50%;
+      outline: 1px solid var(--ring);
+      outline-offset: 9px;
+      background: #205d50;
+      color: #fff;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 2.75rem;
+      letter-spacing: -.07em;
+      text-indent: -.07em;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 4vw, 2.5rem);
+      line-height: 1.2;
+      font-weight: 650;
+      letter-spacing: -.045em;
+    }
+    .role {
+      margin: .625rem 0 1rem;
+      font-size: 1rem;
+      font-weight: 550;
+      color: var(--accent);
+    }
+    .location {
+      margin: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: .375rem;
+      color: var(--muted);
+      font-size: .875rem;
+    }
+    .details { padding: 2rem 1.5rem; min-width: 0; }
+    .greeting {
+      margin: 0 0 .75rem;
+      font-size: 1.375rem;
+      line-height: 1.3;
+      font-weight: 600;
+      letter-spacing: -.025em;
+    }
+    .bio { margin: 0; color: var(--muted); font-size: 1rem; }
+    .skills { margin-top: 1.75rem; container-type: inline-size; }
+    .section-label {
+      margin: 0 0 .75rem;
+      color: var(--muted);
+      font-size: .75rem;
+      font-weight: 650;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .skill-list {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem;
+      margin: 0;
+      padding: 0;
+    }
+    .skill-button {
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      min-height: 44px;
+      padding: .375rem .75rem;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--panel);
+      color: var(--text);
+      font-size: .875rem;
+      font-weight: 550;
+      line-height: inherit;
+      cursor: pointer;
+    }
+    .skill-button:disabled { cursor: default; }
+    @media screen and (prefers-reduced-motion: no-preference) {
+      .profile-card { animation: card-enter 320ms ease-out; }
+      .skill-button {
+        transition: transform 140ms ease-out, border-color 140ms;
+      }
+      @media (hover: hover) {
+        .skill-button:enabled:hover { transform: translateY(-2px); border-color: var(--accent); }
+        .action, .contact-icon, .theme-option {
+          transition: transform 160ms ease-out, background-color 160ms, color 160ms;
+        }
+        .action:hover { transform: translateY(-2px); background: var(--accent-soft); }
+        #save:hover { filter: brightness(.92); }
+        .contact-link:hover { color: var(--accent); }
+        .contact-link:hover span:last-child { text-decoration: underline; text-underline-offset: 4px; }
+        .contact-link:hover .contact-icon { transform: translateY(-2px); background: var(--accent-hover); }
+        .theme-choice:hover .theme-option { color: var(--accent); background: var(--accent-soft); }
+      }
+      .skill-button:enabled:active {
+        transform: scale(.97);
+        transition-duration: 70ms;
+      }
+      .skill-description:not([hidden]) { animation: reveal-skill 200ms ease-out; }
+    }
+    @keyframes card-enter {
+      from { opacity: .65; transform: translateY(6px); }
+      to { opacity: 1; transform: none; }
+    }
+    @keyframes reveal-skill {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @container (max-width: 21rem) {
+      .skill-button svg { display: none; }
+      .skill-button { padding-inline: .5rem; }
+    }
+    .skill-button[aria-expanded="true"] {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: var(--surface);
+    }
+    .skill-button[aria-expanded="false"] svg { color: var(--accent); }
+    /* Reserve one line and let longer descriptions grow naturally. */
+    .skill-notes { min-height: 2.35rem; padding-top: .75rem; }
+    .skill-description {
+      text-wrap: pretty;
+      margin: 0;
+      color: var(--muted);
+      font-size: 1rem;
+      overflow-wrap: anywhere;
+    }
+    .contact {
+      margin-top: .75rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--line);
+    }
+    .contact-links { display: grid; gap: .5rem; }
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      min-height: 48px;
+      width: fit-content;
+      max-width: 100%;
+      text-decoration: none;
+      font-size: .875rem;
+      font-weight: 550;
+    }
+    .contact-link span:last-child { overflow-wrap: anywhere; }
+    .contact-icon {
+      display: grid;
+      place-items: center;
+      width: 2.5rem;
+      height: 2.5rem;
+      flex: none;
+      border-radius: .625rem;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .625rem;
+      margin-top: 1.25rem;
+    }
+    .action {
+      display: flex;
+      flex: 1 auto;
+      justify-content: center;
+      align-items: center;
+      gap: .45rem;
+      min-height: 46px;
+      padding: .5rem .75rem;
+      background: var(--surface);
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      border-radius: .625rem;
+      text-decoration: none;
+      font-size: .875rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    #save { background: var(--accent); color: var(--surface); }
+    #share-status {
+      margin: .375rem 0 -1rem;
+      min-height: 1.375rem;
+      color: var(--accent);
+      font-size: .8125rem;
+      text-align: right;
+    }
+    #share-status a { overflow-wrap: anywhere; }
+    .site-footer {
+      padding: 1rem 1.25rem 1.5rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: .75rem;
+    }
+    .site-footer p { margin: 0; }
+    .storage-note { margin: .75rem auto 0; max-width: 35rem; }
+
+    /* Container breakpoints follow the actual root text size, including text zoom. */
+    @container page (max-width: 25rem) {
+      .wordmark { display: none; }
+      .site-header { justify-content: center; padding: 1rem .5rem 0; }
+      .theme-option { padding-inline: .5rem; }
+      main { padding: 1.25rem .75rem; }
+      .details { padding: 1.5rem 1rem; }
+      .skill-button { padding-inline: .5rem; gap: .3rem; }
+    }
+
+    @container page (max-width: 17rem) {
+      .theme-picker { width: 100%; flex-direction: column; border-radius: 1rem; }
+      .theme-option { padding-block: .2rem; }
+      .details { padding-inline: .5rem; }
+      .contact-icon, .action svg { display: none; }
+      .action { min-width: 0; padding-inline: .25rem; }
+      .contact-link { text-decoration: underline; text-underline-offset: .2em; }
+    }
+
+    @container page (min-width: 42rem) {
+      .site-header { padding: 2rem 2.5rem; }
+      main { padding: 3rem 2.5rem 4rem; }
+      .profile-card { display: grid; grid-template-columns: .85fr 1.15fr; }
+      .identity {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 3rem 1.5rem 8rem;
+        border-bottom: 0;
+        border-right: 1px solid var(--line);
+        border-radius: 1.5rem 0 0 1.5rem;
+      }
+      .hills { height: 8rem; }
+      .avatar { width: 8rem; margin-bottom: 2.125rem; font-size: 3.25rem; }
+      .details { padding: 2.5rem; }
+    }
+
+    @media (forced-colors: active) {
+      .theme-choice input:checked + .theme-option,
+      .skill-button[aria-expanded="true"] { border: 2px solid Highlight; text-decoration: underline; }
+      a:focus-visible, button:focus-visible, .theme-choice input:focus-visible + .theme-option { outline-color: Highlight; }
+    }
+    /* One cut-out card on the user's chosen paper size. */
+    @page { margin: .5in; }
+    @media print {
+      :root, :root[data-theme] { color-scheme: light; background: white; }
+      body, main { display: block; min-height: 0; padding: 0; color: #162e28; }
+      .site-header, .site-footer, #checks, .hills, .greeting, .bio, .section-label,
+      .skill-notes, .actions, #share-status, .contact-icon, .profile-card svg { display: none; }
+      .profile-wrap { width: 100%; }
+      .profile-card {
+        width: 3.5in;
+        height: 2in;
+        margin: 0 auto;
+        padding: 10pt 13pt;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        break-inside: avoid;
+        background: white;
+        border: .75pt solid #52736a;
+        border-radius: 0;
+        box-shadow: none;
+        line-height: 1.2;
+      }
+      .identity {
+        display: grid;
+        grid-template-columns: 52pt 1fr;
+        padding: 0;
+        background: none;
+        border: 0;
+        border-radius: 0;
+        text-align: left;
+      }
+      .avatar {
+        grid-row: 1 / 4;
+        width: 42pt;
+        align-self: center;
+        margin: 0;
+        font-size: 19pt;
+        color: #205d50;
+        background: white;
+        border: 1pt solid;
+        outline: none;
+      }
+      h1 { font-size: 16pt; letter-spacing: normal; }
+      .role, .location { margin: 0; font-size: 9pt; color: inherit; justify-content: start; }
+      .details, .skills { padding: 0; margin: 0; }
+      .skill-list { gap: 10pt; margin-bottom: 7pt; }
+      .skill-button {
+        display: block;
+        min-height: 0;
+        padding: 0;
+        font-size: 9pt;
+        border: 0;
+        color: #205d50 !important;
+        background: none !important;
+      }
+      .contact { margin: 0; padding-top: 6pt; border-color: #52736a; }
+      .contact-links { gap: 3pt; }
+      .contact-link { display: block; min-height: 0; font-size: 8.5pt; text-decoration: none; }
+      .contact-link[target="_blank"] span { display: none; }
+      .contact-link[target="_blank"]::after { content: attr(href); }
+      .profile-card :focus-visible { outline: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wordmark" aria-hidden="true">
+      <span class="wordmark-symbol">sj.</span>
+    </div>
+
+    <fieldset class="theme-picker" id="theme-picker" hidden>
+      <legend class="sr-only">Color theme</legend>
+      <label class="theme-choice" title="Follow your device’s theme">
+        <input type="radio" name="theme" value="system" checked>
+        <span class="theme-option">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          System
+        </span>
+      </label>
+      <label class="theme-choice" title="Use the light theme">
+        <input type="radio" name="theme" value="light">
+        <span class="theme-option">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+          Light
+        </span>
+      </label>
+      <label class="theme-choice" title="Use the dark theme">
+        <input type="radio" name="theme" value="dark">
+        <span class="theme-option">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.7 13.2A9 9 0 0 1 10.8 3.3a9 9 0 1 0 9.9 9.9Z"/></svg>
+          Dark
+        </span>
+      </label>
+    </fieldset>
+  </header>
+
+  <main>
+    <div class="profile-wrap">
+      <article class="profile-card" aria-labelledby="profile-name">
+        <div class="identity">
+          <div class="avatar" aria-hidden="true">SJ</div>
+          <h1 id="profile-name">Sujata Jha</h1>
+          <p class="role">Software Engineer</p>
+          <p class="location">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            Bengaluru, India
+          </p>
+          <svg class="hills" viewBox="0 0 360 128" preserveAspectRatio="none" aria-hidden="true">
+            <circle cx="268" cy="52" r="23" fill="#efb367"/>
+            <path d="M65 32q6-1 10 5 2-7 10-9m6-10q5 0 8 4 2-5 7-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M0 67Q45 47 93 62T208 59T360 46V128H0Z" fill="#91b9a8"/>
+            <path d="M0 47C70 46 130 107 225 82S305 53 360 59V128H0Z" fill="#659987"/>
+            <path d="M0 99C100 125 216 79 265 73S325 64 360 44V128H0Z" fill="#397564"/>
+            <path d="M0 72C78 79 81 102 181 107S298 96 360 88V128H0Z" fill="#1c5246"/>
+          </svg>
+        </div>
+
+        <div class="details">
+          <h2 class="greeting">About me</h2>
+          <p class="bio">I build web apps with Java, React, and SQL.</p>
+
+          <section class="skills" aria-labelledby="skills-heading">
+            <h2 class="section-label" id="skills-heading">My toolkit</h2>
+            <ul class="skill-list" role="list">
+              <li>
+                <button class="skill-button" type="button" aria-expanded="false" aria-controls="skill-java" disabled>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-14-2 18"/></svg>
+                  Java
+                </button>
+              </li>
+              <li>
+                <button class="skill-button" type="button" aria-expanded="false" aria-controls="skill-react" disabled>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/></svg>
+                  React
+                </button>
+              </li>
+              <li>
+                <button class="skill-button" type="button" aria-expanded="false" aria-controls="skill-sql" disabled>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>
+                  SQL
+                </button>
+              </li>
+            </ul>
+            <div class="skill-notes" aria-live="polite" aria-atomic="true">
+              <p class="skill-description" id="skill-java" hidden>I use Java for backend work: building REST APIs, writing business logic and fixing bugs in server-side code.</p>
+              <p class="skill-description" id="skill-react" hidden>I build responsive user interfaces in React with reusable components, hooks and API integration.</p>
+              <p class="skill-description" id="skill-sql" hidden>I design tables and write queries with joins and filters to store and fetch application data.</p>
+            </div>
+          </section>
+
+          <section class="contact" aria-labelledby="contact-heading">
+            <h2 class="section-label" id="contact-heading">Let’s connect</h2>
+            <div class="contact-links">
+              <a class="contact-link" href="mailto:sujatajha078@gmail.com">
+                <span class="contact-icon">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg>
+                </span>
+                <span>sujatajha078@gmail.com</span>
+              </a>
+              <a class="contact-link" href="https://www.linkedin.com/in/sujata-jha-56a116242" target="_blank" rel="noopener noreferrer" aria-label="Connect on LinkedIn (opens in a new tab)">
+                <span class="contact-icon">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5.4 8.8H2.2V22h3.2V8.8ZM3.8 2a1.9 1.9 0 1 0 0 3.8 1.9 1.9 0 0 0 0-3.8ZM22 14.4c0-4-2.1-5.9-4.9-5.9a4.3 4.3 0 0 0-3.8 2.1V8.8h-3.2V22h3.2v-7.3c0-2 1-3.2 2.6-3.2s2.8 1 2.8 3.2V22H22v-7.6Z"/></svg>
+                </span>
+                <span>Connect on LinkedIn</span>
+              </a>
+            </div>
+            <div class="actions" hidden>
+              <a class="action" id="save" download="Sujata-Jha.vcf">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+                Save contact
+              </a>
+              <button class="action" id="share" type="button">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3m-5 5 5-5 5 5M6 11H4v10h16V11h-2"/></svg>
+                Share
+              </button>
+            </div>
+            <p role="status" id="share-status"></p>
+          </section>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p id="storage-note" class="storage-note" role="status"></p>
+    <noscript><p>Your device’s theme is in use. Enable JavaScript to choose and remember a different theme.</p></noscript>
+  </footer>
+
+  <script>
+    const profileURL = new URL(location.href);
+    const testMode = profileURL.searchParams.get('test') === '1';
+    if (testMode) profileURL.searchParams.delete('test');
+    let storageKey = 'sujata-profile-theme';
+
+    (() => {
+      const linkedin = document.querySelector('.contact-link[href^="https:"]')?.href;
+      const email = document.querySelector('.contact-link[href^="mailto:"]')?.href.slice(7);
+      if (!linkedin || !email) return;
+      const card = [
+        'BEGIN:VCARD', 'VERSION:3.0', 'N:Jha;Sujata;;;', 'FN:Sujata Jha',
+        'TITLE:Software Engineer', 'ADR:;;;Bengaluru;;;India',
+        'EMAIL;TYPE=INTERNET:' + email, 'URL:' + linkedin, 'END:VCARD', ''
+      ].join('\r\n');
+      document.getElementById('save').href = 'data:text/vcard;charset=utf-8,' + encodeURIComponent(card);
+      document.querySelector('.actions').hidden = false;
+
+      const status = document.getElementById('share-status');
+      // A local file path is private and unusable on another device.
+      const url = location.protocol === 'file:' ? linkedin : profileURL.href;
+      let timer;
+      document.getElementById('share').addEventListener('click', async () => {
+        clearTimeout(timer);
+        status.textContent = '';
+        const mobile = navigator.userAgentData?.mobile || matchMedia('(pointer: coarse) and (hover: none)').matches;
+        if (mobile && navigator.share) {
+          try {
+            await navigator.share({ title: document.title, url });
+            return;
+          } catch (error) {
+            if (error.name === 'AbortError') return;
+          }
+        }
+        try {
+          await navigator.clipboard.writeText(url);
+          status.textContent = 'Link copied';
+          timer = setTimeout(() => { status.textContent = ''; }, 2500);
+        } catch {
+          const link = document.createElement('a');
+          link.href = url;
+          link.textContent = url;
+          status.append('Copy this link manually — ', link);
+        }
+      });
+    })();
+
+    (() => {
+      const root = document.documentElement;
+      const picker = document.getElementById('theme-picker');
+      const choices = picker.querySelectorAll('input[name="theme"]');
+      const storageNote = document.getElementById('storage-note');
+      const validThemes = ['system', 'light', 'dark'];
+
+      function applyTheme(theme) {
+        root.dataset.theme = validThemes.includes(theme) ? theme : 'system';
+        choices.forEach(choice => {
+          choice.checked = choice.value === root.dataset.theme;
+        });
+      }
+
+      applyTheme(root.dataset.theme);
+      picker.hidden = false;
+
+      picker.addEventListener('change', event => {
+        if (!validThemes.includes(event.target.value)) return;
+        applyTheme(event.target.value);
+        try {
+          localStorage.setItem(storageKey, root.dataset.theme);
+          storageNote.textContent = '';
+        } catch {
+          storageNote.textContent = 'Theme changed for this visit. Allow browser storage to remember it next time.';
+        }
+      });
+
+      // Keep other open tabs in sync, including when saved preferences are cleared.
+      window.addEventListener('storage', event => {
+        if (event.key !== storageKey && event.key !== null) return;
+        try {
+          if (event.storageArea !== localStorage) return;
+        } catch {
+          return;
+        }
+        // A newer change may have arrived while this tab was in the background.
+        try {
+          applyTheme(localStorage.getItem(storageKey));
+          storageNote.textContent = '';
+        } catch {
+          applyTheme(event.newValue);
+        }
+      });
+    })();
+
+    (() => {
+      const skillButtons = document.querySelectorAll('.skill-button');
+
+      skillButtons.forEach(button => {
+        button.addEventListener('click', () => {
+          const shouldOpen = button.getAttribute('aria-expanded') !== 'true';
+
+          skillButtons.forEach(skillButton => {
+            const isOpen = skillButton === button && shouldOpen;
+            const description = document.getElementById(skillButton.getAttribute('aria-controls'));
+            skillButton.setAttribute('aria-expanded', String(isOpen));
+            description.hidden = !isOpen;
+          });
+        });
+        button.disabled = false;
+      });
+    })();
+
+  </script>
+  <script>
+    if (testMode) {
+      const report = document.createElement('section');
+      report.id = 'checks';
+      report.innerHTML = '<h2>Profile checks</h2><p></p><ul></ul><a>Return to profile</a>';
+      report.querySelector('a').href = profileURL.href;
+      document.querySelector('.profile-wrap').prepend(report);
+
+      let passed = 0;
+      const list = report.querySelector('ul');
+      function check(label, test) {
+        const row = document.createElement('li');
+        let ok = false;
+        try {
+          ok = Boolean(test());
+        } catch (error) {
+          label += error.name === 'SecurityError' ? ' (storage blocked)' : ' (check could not run)';
+        }
+        if (ok) passed++;
+        row.dataset.result = ok ? 'Pass' : 'Fail';
+        row.textContent = label;
+        row.prepend(Object.assign(document.createElement('strong'), { textContent: row.dataset.result + " " }));
+        list.append(row);
+      }
+
+      const root = document.documentElement;
+      const visible = el => el && el.getClientRects().length && getComputedStyle(el).visibility === 'visible';
+      const text = el => el.textContent.trim();
+      const skills = [...document.querySelectorAll('.skill-button')];
+      const names = ['Java', 'React', 'SQL'];
+      const matches = (selector, expected) => {
+        const el = document.querySelector(selector);
+        return visible(el) && text(el) === expected;
+      };
+      check('Name is Sujata Jha', () => matches('#profile-name', 'Sujata Jha'));
+      check('Role is Software Engineer', () => matches('.role', 'Software Engineer'));
+      check('Java, React and SQL are visible', () =>
+        skills.length === 3 && names.every(name => skills.some(el => visible(el) && text(el) === name)));
+
+      // Use the real change handler, with a disposable key to avoid changing other tabs.
+      const original = root.dataset.theme;
+      const normalKey = storageKey;
+      storageKey += '-test-' + Date.now();
+      try {
+        for (const theme of ['light', 'dark', 'system']) {
+          check(theme + ' theme applies and saves', () => {
+            const radio = document.querySelector('input[name="theme"][value="' + theme + '"]');
+            localStorage.removeItem(storageKey);
+            radio.checked = false;
+            radio.click();
+            const system = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            return localStorage.getItem(storageKey) === theme && radio.checked &&
+              root.dataset.theme === theme && getComputedStyle(root).colorScheme ===
+              (theme === 'system' ? system : theme);
+          });
+        }
+      } finally {
+        try { localStorage.removeItem(storageKey); } catch { /* Storage may be blocked. */ }
+        storageKey = normalKey;
+        root.dataset.theme = original;
+        document.querySelectorAll('input[name="theme"]').forEach(el => { el.checked = el.value === original; });
+        const note = document.getElementById('storage-note');
+        if (note) note.textContent = '';
+      }
+
+      const fits = () => root.scrollWidth <= root.clientWidth &&
+        [...document.querySelectorAll('.profile-card, .identity, .details, .skill-button, .actions, .action, .contact-link, .theme-picker, #checks')]
+          .every(el => {
+            const rect = el.getBoundingClientRect();
+            return el.scrollWidth <= el.clientWidth && rect.left >= -.5 && rect.right <= root.clientWidth + .5;
+          });
+      let fitsAll = fits();
+      const open = () => document.querySelectorAll('.skill-description:not([hidden])');
+      names.forEach(name => {
+        check(name + ' opens and closes', () => {
+          const button = skills.find(el => text(el) === name);
+          const note = document.getElementById('skill-' + name.toLowerCase());
+          button.click();
+          const shown = visible(note) && text(note) && button.getAttribute('aria-expanded') === 'true'
+            && button.getAttribute('aria-controls') === note.id && open().length === 1;
+          fitsAll = fits() && fitsAll;
+          button.click();
+          return shown && button.getAttribute('aria-expanded') === 'false' && !visible(note) && !open().length;
+        });
+      });
+      check('Switching chips closes the previous line', () => {
+        for (const button of skills) {
+          button.click();
+          if (open().length !== 1 || open()[0].id !== button.getAttribute('aria-controls')) return false;
+        }
+        skills.at(-1).click();
+        return !open().length;
+      });
+
+      check('LinkedIn targets Sujata’s profile in a new tab', () => {
+        const link = document.querySelector('a[href="https://www.linkedin.com/in/sujata-jha-56a116242"]');
+        return visible(link) && link.target === '_blank' && link.relList.contains('noopener');
+      });
+      check('vCard 3.0 format and contact details', () => {
+        const save = document.getElementById('save');
+        const prefix = 'data:text/vcard;charset=utf-8,';
+        if (!save.download.endsWith('.vcf') || !save.href.startsWith(prefix)) return false;
+        const lines = decodeURIComponent(save.href.slice(prefix.length)).split('\r\n');
+        return lines[0] === 'BEGIN:VCARD' && lines[1] === 'VERSION:3.0' &&
+          lines.at(-2) === 'END:VCARD' && lines.at(-1) === '' && lines.length === 10 &&
+          ['FN:Sujata Jha', 'N:Jha;Sujata;;;', 'TITLE:Software Engineer', 'ADR:;;;Bengaluru;;;India',
+           'EMAIL;TYPE=INTERNET:sujatajha078@gmail.com',
+           'URL:https://www.linkedin.com/in/sujata-jha-56a116242'].every(line => lines.includes(line));
+      });
+      check('Buttons, links and theme controls have labels', () => {
+        const controls = [...document.querySelectorAll('button, a, input, [role="button"]')];
+        return document.querySelectorAll('input[name="theme"]').length === 3 &&
+          document.querySelectorAll('.contact-link[href]').length === 2 &&
+          matches('#save', 'Save contact') && matches('#share', 'Share') &&
+          controls.every(el => {
+            const label = el.matches('input') ? el.labels[0] : el;
+            return visible(el) && visible(label) && text(label) && !el.disabled && el.tabIndex >= 0 &&
+              !el.closest('[aria-hidden="true"]') &&
+              (!el.matches('input[name="theme"]') || text(label).toLowerCase() === el.value) &&
+              (!el.hasAttribute('aria-label') || el.getAttribute('aria-label').includes(text(label)));
+          });
+      });
+      check('No horizontal overflow at ' + root.clientWidth + 'px', () => fitsAll && fits());
+      report.querySelector('p').textContent = passed + ' of ' + list.children.length + ' passed. Resize and reload to check another width.';
+    }
+  </script>
+</body>
+</html>
