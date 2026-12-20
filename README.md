@@ -24,6 +24,7 @@ Open the [profile](http://127.0.0.1:5173/) or the [test report](http://127.0.0.1
 | Contact links | Email opens the mail app. [LinkedIn](https://www.linkedin.com/in/sujata-jha-56a116242) opens in a separate tab with an accessible new-tab notice. |
 | Save contact | Downloads `Sujata-Jha.vcf` in vCard 3.0 format with name, job title, city, country, email and LinkedIn URL. |
 | Share | Supported mobile browsers open native sharing. Desktop browsers copy the link and show “Link copied”. If copying fails, the link appears for manual copying. Direct file visits share LinkedIn to keep local paths private. Test links omit the test flag when shared. |
+| SJ logo | The green ring draws around the initials, S and J rise in sequence, and a sun-colored dot circles once and settles at the upper right. The 1.5-second animation plays on load and hover. Reduced motion shows the finished mark, which also serves as the favicon. |
 | Motion | The card enters with a short fade and lift. Hover, chip press and skill reveal effects respect reduced motion. Hover effects require a hover-capable device. |
 | Version control | Local Git commits track changes. Use `git log --oneline` to review the history. |
 

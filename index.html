@@ -6,7 +6,7 @@
   <meta name="description" content="Sujata Jha is a software engineer in Bengaluru building web applications with Java, React and SQL. Explore her skills, connect on LinkedIn or save her contact details.">
   <meta name="color-scheme" content="light dark">
   <title>Sujata Jha | Software Engineer in Bengaluru</title>
-  <link rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2232%22%20fill%3D%22%23205d50%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2246%22%20text-anchor%3D%22middle%22%20font-family%3D%22Georgia%2Cserif%22%20font-size%3D%2242%22%20font-weight%3D%22bold%22%20fill%3D%22white%22%3ESJ%3C/text%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cstyle%3Esvg%7Bcolor%3A%23216854%7D%40media%28prefers-color-scheme%3Adark%29%7Bsvg%7Bcolor%3A%23a5d8ba%7D%7D%3C/style%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2227%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222.4%22%20pathLength%3D%221%22%20transform%3D%22rotate%28-45%2032%2032%29%22/%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%224.2%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M30%2023C26%2019%2016%2020%2016%2026C16%2033%2030%2030%2030%2037C30%2044%2020%2045%2015%2040%22/%3E%3Cpath%20d%3D%22M39%2021H49M46%2021V36Q46%2043%2040%2043Q36%2043%2034%2039%22/%3E%3C/g%3E%3Cg%3E%3Ccircle%20cx%3D%2251.09%22%20cy%3D%2212.91%22%20r%3D%225%22%20fill%3D%22%23efb367%22/%3E%3C/g%3E%3C/svg%3E">
   <script>
     // Synchronous and before CSS: restore the preference before the first paint.
     (() => {
@@ -117,17 +117,37 @@
       justify-content: space-between;
       gap: 1rem;
     }
-    .wordmark {
-      display: flex;
-      align-items: center;
-      gap: .75rem;
+    .wordmark { width: 3.25rem; height: auto; color: var(--accent); }
+    @media screen and (prefers-reduced-motion: no-preference) {
+      .logo-ring {
+        stroke-dasharray: 1;
+        animation: draw-ring 420ms ease-out both;
+      }
+      .logo-s, .logo-j { animation: lift-letter 240ms ease-out 420ms both; }
+      .logo-j { animation-delay: 550ms; }
+      .logo-orbit {
+        transform-origin: 50% 50%;
+        animation: orbit 560ms ease-in-out 790ms both;
+      }
+      .logo-dot {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: pop-dot 150ms ease-out 1350ms both;
+      }
     }
-    .wordmark-symbol {
-      font-size: 1.75rem;
-      font-weight: 750;
-      letter-spacing: -.1em;
-      line-height: 1;
-      color: var(--accent);
+    @keyframes draw-ring { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+    @keyframes lift-letter {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes orbit {
+      from { opacity: 0; transform: rotate(0deg); }
+      10% { opacity: 1; }
+      to { opacity: 1; transform: rotate(360deg); }
+    }
+    @keyframes pop-dot {
+      0%, 100% { transform: scale(1); }
+      45% { transform: scale(1.35); }
     }
     .theme-picker {
       display: flex;
@@ -417,14 +437,17 @@
 
     /* Container breakpoints follow the actual root text size, including text zoom. */
     @container page (max-width: 25rem) {
-      .wordmark { display: none; }
-      .site-header { justify-content: center; padding: 1rem .5rem 0; }
+      .wordmark { width: 2.75rem; }
+      .site-header { gap: .5rem; padding: 1rem .75rem 0; }
       .theme-option { padding-inline: .5rem; }
       main { padding: 1.25rem .75rem; }
       .details { padding: 1.5rem 1rem; }
       .skill-button { padding-inline: .5rem; gap: .3rem; }
     }
 
+    @container page (max-width: 22rem) {
+      .theme-option svg { display: none; }
+    }
     @container page (max-width: 17rem) {
       .theme-picker { width: 100%; flex-direction: column; border-radius: 1rem; }
       .theme-option { padding-block: .2rem; }
@@ -524,9 +547,16 @@
 </head>
 <body>
   <header class="site-header">
-    <div class="wordmark" aria-hidden="true">
-      <span class="wordmark-symbol">sj.</span>
-    </div>
+    <svg class="wordmark" viewBox="0 0 64 64" aria-hidden="true">
+      <circle class="logo-ring" cx="32" cy="32" r="27" fill="none" stroke="currentColor" stroke-width="2.4" pathLength="1" transform="rotate(-45 32 32)"/>
+      <g fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round">
+        <path class="logo-s" d="M30 23C26 19 16 20 16 26C16 33 30 30 30 37C30 44 20 45 15 40"/>
+        <path class="logo-j" d="M39 21H49M46 21V36Q46 43 40 43Q36 43 34 39"/>
+      </g>
+      <g class="logo-orbit">
+        <circle class="logo-dot" cx="51.09" cy="12.91" r="5" fill="#efb367"/>
+      </g>
+    </svg>
 
     <fieldset class="theme-picker" id="theme-picker" hidden>
       <legend class="sr-only">Color theme</legend>
@@ -647,6 +677,16 @@
   </footer>
 
   <script>
+    // Replay the existing timeline on pointer entry, even after it has finished.
+    const logo = document.querySelector('.wordmark');
+    logo.addEventListener('pointerenter', event => {
+      if (event.pointerType === 'touch' || !matchMedia('(hover: hover)').matches) return;
+      for (const animation of logo.getAnimations({ subtree: true })) {
+        animation.currentTime = 0;
+        animation.play();
+      }
+    });
+
     const profileURL = new URL(location.href);
     const testMode = profileURL.searchParams.get('test') === '1';
     if (testMode) profileURL.searchParams.delete('test');
